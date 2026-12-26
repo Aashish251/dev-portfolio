@@ -1,0 +1,101 @@
+/* Adapt the aurora artwork to native navigation and the project selector. */
+body { cursor: auto; }
+body a, body button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
+#bg-space { width: 100%; height: 100%; }
+.skip-link { position: fixed; left: 1rem; top: -8rem; z-index: 400; background: var(--bg); color: var(--text); padding: 1rem; }
+.skip-link:focus { top: 1rem; }
+#main:focus { outline: none; }
+section { scroll-margin-top: 3.5rem; }
+.menu-button { display: none; }
+nav ul a { font-size: .8rem; letter-spacing: .1em; padding: .7rem; }
+nav ul a::before { content: none; }
+.hero-stats { grid-template-columns: repeat(3, max-content); }
+#hero-name .accent {
+  background: linear-gradient(105deg, #91ffd5 4%, #a5ccef 48%, #d08eff 85%);
+  background-clip: text; color: transparent; width: fit-content;
+}
+body.light #hero-name .accent { background-image: linear-gradient(105deg, #087259, #772db4); }
+#hero .hero-inner { padding-block: 6rem 4.5rem; }
+#hero .hero-chips { margin-left: 0; }
+#hero .hero-chips span { overflow: hidden; font-size: .72rem; }
+.hero-stats span { font-size: .65rem; letter-spacing: .12em; }
+.hero-stats div { min-width: 0; }
+#hero-cta { gap: .65rem; justify-content: start; margin-top: 1.7rem; }
+.btn { padding: .85rem 1rem; font-size: .76rem; letter-spacing: .12em; }
+#skill-hub.paused *, body.rm #skill-hub * { animation-play-state: paused !important; }
+.reveal-line > span { transform: none; }
+.marquee { white-space: nowrap; }
+.about-copy p, .client li, .h-card li, .ach p { font-size: 1rem; }
+.skill-in li, .h-tags span, .tl-chip, .cert-chip { font-size: .8rem; letter-spacing: .04em; }
+.tl-count span:last-child { font-size: .7rem; color: var(--muted); }
+#projects { padding: clamp(4rem, 9vw, 8rem) 6vw; }
+.project-gallery { display: grid; grid-template-columns: minmax(210px, 1fr) 2fr; gap: clamp(1rem, 4vw, 4rem); align-items: start; }
+.project-index { display: grid; }
+.project-index button {
+  padding: 1.15rem .75rem; border: 0; border-bottom: 1px solid var(--line);
+  background: transparent; color: var(--muted); text-align: left;
+  display: flex; align-items: baseline; gap: .8rem; font: 700 1.1rem 'Chakra Petch', sans-serif;
+}
+.project-index button[aria-pressed="true"] { color: var(--text); background: var(--card); box-shadow: inset 3px 0 var(--cyan); }
+.project-index button span { font: .75rem 'JetBrains Mono', monospace; color: var(--cyan); }
+.project-gallery .h-card { width: 100%; min-width: 0; }
+.h-links a, .set-row .lbl { font-size: .8rem; letter-spacing: .08em; }
+#set-panel { width: min(19rem, calc(100vw - 3rem)); max-height: calc(100dvh - 6rem); overflow: auto; }
+#cterm-out a { display: inline-block; margin-right: 1em; }
+input#cterm-in { min-width: 0; }
+.cterm-in-row:focus-within { outline: 1px solid var(--cyan); outline-offset: 4px; }
+.print-resume { display: none; }
+body.rm *, body.rm *::before, body.rm *::after { animation-play-state: paused !important; transition-duration: 0s !important; }
+@media (min-width: 901px) {
+  .skills-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 999px) {
+  #hero-name .accent { margin-inline: auto; }
+  #hero-cta { justify-content: center; }
+  #hero { justify-content: center; align-items: center; }
+  .scroll-hint { display: none; }
+}
+@media (max-width: 900px) {
+  nav { padding: .75rem 5vw; }
+  .menu-button { display: inline-flex; padding: .6rem .8rem; font: inherit; font-size: .875rem; background: var(--bg); color: var(--text); border: 1px solid var(--line); }
+  nav ul { display: none; }
+  nav.menu-open { background: var(--bg); }
+  nav.menu-open ul { display: grid; position: absolute; left: 0; right: 0; top: 100%; padding: .5rem 5vw 1rem; background: var(--bg); border-bottom: 1px solid var(--line); }
+  nav ul a { display: block; }
+  .project-gallery { grid-template-columns: 1fr; }
+  .project-index { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  section, #projects { padding: 4.25rem 5vw; }
+  #hero { min-height: 100svh; padding-inline: 6vw; }
+  #hero .hero-inner { width: 100%; padding-block: 6rem 3rem; }
+  #hero h1 { font-size: clamp(3.5rem, 14vw, 6rem); }
+  #hero-stats { gap: .75rem; grid-template-columns: repeat(3, 1fr); }
+  #hero .btn { font-size: .72rem; padding: .8rem; }
+  .sec-head { margin-bottom: 2rem; }
+  #about .grid, .project-gallery { gap: 1.5rem; }
+  .terminal, #about .grid > *, .stats > *, .tl-item { min-width: 0; }
+  .stat { padding: .85rem .4rem; }
+  .stats .lbl { letter-spacing: .06em; }
+  .term-line { overflow-wrap: anywhere; }
+  .h-card-in { padding: 1.3rem; }
+  .project-index button { font-size: .95rem; }
+  .tl { padding-left: 1.15rem; }
+  .tl-tech { flex-wrap: wrap; }
+  .tl-item { padding-inline: .9rem; }
+  .tl-chip { white-space: normal; }
+  .ach-grid, .skills-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media print {
+  @page { margin: 15mm; }
+  html, body { background: white !important; color: black !important; }
+  body::before, .portfolio { display: none !important; }
+  .print-resume { display: block; font: 10pt/1.4 Arial, sans-serif; }
+  .print-resume h1, .print-resume h2, .print-resume h3, .print-resume h4 { font-family: Arial, sans-serif; letter-spacing: normal; break-after: avoid; }
+  .print-resume h1 { font-size: 20pt; }
+  .print-resume h2 { font-size: 13pt; margin: 10pt 0 4pt; border-bottom: 1px solid #999; }
+  .print-resume h3, .print-resume h4 { font-size: 10pt; margin-top: 5pt; }
+  .print-resume ul { padding-left: 16pt; }
+  .print-resume li { break-inside: avoid; }
+}

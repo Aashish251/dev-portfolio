@@ -1,0 +1,709 @@
+/* Switch stays in the same place in both palettes. */
+.theme-toggle {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #100e1d38;
+  border: 1px solid var(--border);
+  color: var(--ink);
+  margin-right: -0.4rem;
+}
+.theme-toggle:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.theme-toggle svg {
+  animation: phase 0.44s cubic-bezier(0.18, 0.78, 0.26, 1);
+}
+@keyframes phase {
+  from {
+    opacity: 0.3;
+    transform: rotate(-75deg) scale(0.5);
+  }
+}
+@media (max-width: 1100px) {
+  .theme-toggle {
+    margin-right: -0.1rem;
+  }
+}
+@media (max-width: 920px) {
+  .theme-toggle {
+    width: 44px;
+    height: 44px;
+    margin-right: 0;
+  }
+}
+@media (max-width: 421px) {
+  .chapter-name {
+    display: none;
+  }
+}
+@media (max-width: 360px) {
+  .nav-actions {
+    gap: 0;
+  }
+  .theme-toggle {
+    background: transparent;
+    border-color: transparent;
+  }
+}
+
+/* Palette follows the selected sky. */
+:root.light {
+  color-scheme: light;
+  --bg: #faf9ff;
+  --panel: #fff;
+  --layer: #f2f0fb;
+  --ink: #191833;
+  --muted: #454460;
+  --dim: #605e79;
+  --border: #c6c3da;
+  --line: #dedbea;
+  --accent: #6237bd;
+}
+.light .portfolio {
+  --soft: color-mix(in srgb, var(--day) 7%, white);
+  --edge: color-mix(in srgb, var(--day) 18%, white);
+  --cast: color-mix(in srgb, var(--day) 12%, transparent);
+  --elevation: 0 20px 52px -22px var(--cast), 0 4px 14px #27234908;
+  --accent: var(--day);
+  --wash: linear-gradient(115deg, var(--day), var(--bloom));
+  --bg: color-mix(in srgb, var(--day) 3%, white);
+  --layer: var(--soft);
+  --border: color-mix(in srgb, var(--day) 25%, #f7f7ff);
+  background: var(--bg);
+}
+.light .eclipse {
+  --day: #5933b6;
+  --bloom: #8940bf;
+  --sky-base: #fffafa;
+}
+.light .aurora {
+  --day: #006a70;
+  --bloom: #1764a9;
+  --sky-base: #fcfcff;
+}
+.light .ember {
+  --day: #a33713;
+  --bloom: #be4b36;
+  --sky-base: #fffaf5;
+}
+.light .site-header,
+.light #hero {
+  --accent: var(--day);
+  --ink: #181634;
+  --muted: #403e59;
+  --dim: #514e65;
+  --panel: white;
+  --border: #29234940;
+  color: var(--ink);
+}
+.light .site-header {
+  background: linear-gradient(#ffffffb3, transparent);
+}
+.light .site-header::before {
+  background: color-mix(in srgb, var(--bg) 97%, white);
+  box-shadow:
+    0 1px #34205312,
+    0 5px 30px #34175e09;
+}
+.light .brand {
+  filter: brightness(0.19) saturate(3);
+}
+.light .site-header.moved::after,
+.light #nav-links [aria-current]::after {
+  background: var(--wash);
+  box-shadow: 0 0 10px var(--cast);
+}
+.light #nav-links a,
+.light #set-btn {
+  color: var(--muted);
+}
+.light #nav-links a:is(:hover, [aria-current]),
+.light #set-btn:is(:hover, [aria-expanded='true']) {
+  color: var(--day);
+}
+.light #set-btn {
+  border-radius: 50%;
+  background: #fff9;
+}
+.light :is(.theme-toggle, .nav-actions .resume, .scene-controls button, .intro .button:not(.primary)) {
+  border: 1px solid var(--border);
+  background: #ffffffed;
+  color: var(--ink);
+  box-shadow: 0 3px 12px #2b1b5810;
+}
+.light .theme-toggle {
+  color: var(--day);
+}
+.light :is(.theme-toggle, .nav-actions .resume, .scene-controls button, .intro .button:not(.primary)):hover {
+  color: var(--day);
+  border-color: var(--day);
+  background: var(--soft);
+}
+.light #set-panel {
+  --bg: white;
+  --border: #aaa9bf;
+  color-scheme: light;
+  background: white;
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  box-shadow: 0 16px 56px #2d194d21;
+}
+.light .switch {
+  background: #88859c;
+}
+.light .switch.on {
+  background: var(--day);
+}
+.light .switch i {
+  background: white;
+}
+.light .set-row input {
+  accent-color: var(--day);
+}
+
+/* Daylight horizon */
+.light #hero {
+  background: var(--sky-base);
+}
+.light .portfolio .sky::after {
+  background:
+    linear-gradient(0deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 88%, transparent) 5%, transparent 18%),
+    linear-gradient(
+      90deg,
+      var(--sky-base) 1%,
+      color-mix(in srgb, var(--sky-base) 85%, transparent) 26%,
+      transparent 53%
+    );
+}
+.light .sky::before {
+  display: none;
+}
+.light .lettering {
+  --start: var(--day);
+  --end: var(--bloom);
+}
+.light .role {
+  color: var(--ink);
+}
+.light .role svg,
+.light .city svg {
+  color: var(--day);
+}
+.light .available {
+  color: var(--muted);
+}
+.light .available i {
+  background: #03875c;
+  box-shadow: 0 0 0 4px #17a27a16;
+}
+.light .available i::before {
+  background: #14b78b47;
+}
+.light .intro .button.primary,
+.light .address a {
+  background: var(--wash);
+  color: white;
+  box-shadow:
+    inset 0 1px 0 #ffffff52,
+    0 9px 26px color-mix(in srgb, var(--day) 23%, transparent);
+}
+.light .intro .button.primary:hover,
+.light .address a:hover {
+  box-shadow: 0 10px 32px color-mix(in srgb, var(--day) 32%, transparent);
+  transform: translateY(-2px);
+}
+.light .scene-bar :is(a, .city, .scene-meter b) {
+  color: var(--ink);
+}
+.light .scene-bar a:hover {
+  color: var(--day);
+}
+.light .scene-bar :is(.scene-meter, time) {
+  color: var(--muted);
+}
+.light .scene-meter i,
+.light .city::before {
+  background: #2f235842;
+}
+.light .scroll-hint span {
+  border-color: #38257687;
+}
+.light .scroll-hint span::before,
+.light .scene-meter i::before {
+  background: var(--day);
+}
+.light .tool-strip {
+  background: linear-gradient(var(--bg), white);
+  border-bottom: 1px solid var(--edge);
+}
+.light .tool-strip svg {
+  color: var(--day);
+}
+.light .tool-strip li {
+  color: var(--muted);
+}
+@media (min-width: 921px) {
+  .light .sky .horizon {
+    top: 52%;
+    transform: translate(-74%, -46%);
+    mask-image: linear-gradient(transparent, black 10%, black 92%, transparent);
+  }
+  .light .scene-bar {
+    bottom: clamp(26px, 4.4vh, 58px);
+  }
+  .light .portfolio .sky::after {
+    background:
+      linear-gradient(0deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 92%, transparent) 6%, transparent 19%),
+      linear-gradient(
+        90deg,
+        var(--sky-base) 3%,
+        color-mix(in srgb, var(--sky-base) 91%, transparent) 32%,
+        transparent 54%
+      );
+  }
+}
+@media (min-width: 921px) and (min-aspect-ratio: 17/10) {
+  .light .sky .horizon {
+    width: min(100%, 181cqh);
+    max-width: none;
+    left: 74%;
+    top: 52%;
+  }
+}
+@media (max-width: 920px) {
+  .light .site-header:has(.open) #nav-links {
+    background:
+      linear-gradient(var(--bg) 4%, #fffefaec 40%, #fffefad6 60%, #fffefa12 88%),
+      url('/scenes/day/mobile/eclipse.webp') 74% 100% / auto max(95%, 85vw) no-repeat var(--bg);
+  }
+  .light .site-header #nav-links.open a {
+    color: var(--ink);
+  }
+  .light .site-header #nav-links.open a[aria-current] {
+    color: var(--day);
+  }
+  .light .site-header {
+    background: linear-gradient(#ffffffc9, transparent);
+  }
+  .light .sky .horizon {
+    mask-image: linear-gradient(transparent, black 14%, black 84%, transparent);
+  }
+}
+@media (max-width: 720px) and (orientation: portrait), (max-width: 600px) {
+  .light .portfolio .sky::after {
+    background: linear-gradient(
+      0deg,
+      var(--bg) 0%,
+      color-mix(in srgb, var(--bg) 95%, transparent) 4%,
+      transparent 14%
+    );
+  }
+  .light .sky .horizon {
+    mask-image: linear-gradient(transparent, black 16%, black 84%, transparent);
+  }
+  .light .scene-bar {
+    bottom: max(11px, 1.7svh, env(safe-area-inset-bottom));
+  }
+  .light .scene-bar .scene-controls button {
+    background: #fffffff0;
+    color: var(--ink);
+  }
+  .light .scene-bar :is(a, .scene-meter, .scene-meter b) {
+    color: var(--ink);
+  }
+}
+@media (min-width: 601px) and (max-width: 920px) and (orientation: landscape) {
+  .light .portfolio .sky::after {
+    background:
+      linear-gradient(0deg, var(--bg), transparent 18%),
+      linear-gradient(90deg, var(--sky-base) 16%, #fffdfbd9 46%, transparent 70%);
+  }
+}
+
+/* A continuous light surface, with colored depth around the interactive pieces. */
+.light .chapters {
+  --night: var(--bg);
+  background: linear-gradient(white, transparent 13%), var(--bg);
+}
+.light .chapters::before {
+  background:
+    radial-gradient(ellipse 72% 9% at 87% 29%, var(--cast), transparent),
+    radial-gradient(ellipse 46% 8% at 0% 53%, var(--cast), transparent),
+    radial-gradient(ellipse 64% 9% at 74% 78%, var(--cast), transparent);
+}
+.light .section.wrap + .section.wrap::after {
+  box-shadow:
+    0 0 0 5px var(--bg),
+    0 1px 13px var(--cast);
+}
+.light .kicker,
+.light .eyebrow,
+.light .step-technology {
+  font-weight: 650;
+}
+.light .observatory::after {
+  background: linear-gradient(
+    90deg,
+    var(--bg),
+    color-mix(in srgb, var(--bg) 90%, transparent) 37%,
+    transparent 68%
+  );
+}
+.light .signal-light {
+  top: 37%;
+  left: 95.8%;
+  background: #ffc367;
+}
+.light .portfolio-terminal {
+  --tint: var(--day);
+  color: var(--muted);
+  background: linear-gradient(130deg, #fffffffc, #fffffff0);
+  border: 1px solid var(--edge);
+  box-shadow:
+    0 25px 65px -24px #37225d3b,
+    inset 0 2px 0 white;
+}
+.light .portfolio-terminal:focus-within {
+  border-color: var(--day);
+}
+.light .terminal-bar {
+  background: linear-gradient(110deg, var(--soft), #ffffff96);
+  border-color: var(--edge);
+}
+.light .terminal-bar h2,
+.light .terminal-output strong,
+.light .terminal-form input {
+  color: var(--ink);
+}
+.light .terminal-command,
+.light .terminal-form button {
+  font-weight: 700;
+}
+.light .terminal-form span,
+.light .terminal-command span {
+  color: #007054;
+}
+.light .terminal-guide,
+.light .terminal-form input::placeholder {
+  color: var(--dim);
+}
+.light .terminal-form {
+  background: var(--bg);
+  border-color: var(--border);
+}
+.light .terminal-form:focus-within {
+  background: white;
+  border-color: var(--day);
+}
+.light .terminal-shortcuts button {
+  background: var(--soft);
+  color: var(--day);
+}
+.light .terminal-shortcuts button:hover {
+  background: var(--day);
+  color: white;
+}
+.light .education svg {
+  background: white;
+  box-shadow: var(--elevation);
+}
+
+/* Technical illustrations and request playback */
+.light .activity {
+  --tone: #6133bd;
+  --hue: #8151d9;
+}
+.light .heart {
+  --tone: #006f72;
+  --hue: #079e9c;
+}
+.light .project {
+  --ink: #191831;
+  --hair: color-mix(in srgb, var(--tone) 16%, transparent);
+  background: linear-gradient(108deg, color-mix(in srgb, var(--tone) 4%, white), white 57%);
+  border-color: color-mix(in srgb, var(--tone) 16%, white);
+  color: var(--muted);
+  box-shadow: var(--elevation);
+}
+.light .project:hover {
+  border-color: color-mix(in srgb, var(--tone) 38%, white);
+  box-shadow: 0 24px 60px -32px color-mix(in srgb, var(--tone) 33%, transparent);
+}
+.light .project .project-art {
+  background: white;
+}
+.light .project-art img {
+  mask-image: none;
+  transform: scale(0.88);
+}
+.light .project-art svg {
+  transform: scale(0.88);
+  mix-blend-mode: normal;
+  stroke: white;
+  stroke-width: 6;
+}
+.light .project-art i {
+  mix-blend-mode: screen;
+}
+.light .project .tags li {
+  background: white;
+  color: var(--tone);
+}
+.light .project-metrics div {
+  color: var(--muted);
+}
+.light .project summary {
+  background: #fff9;
+}
+.light .project summary:hover,
+.light .project details[open] summary {
+  background: color-mix(in srgb, var(--tone) 6%, white);
+  color: var(--tone);
+}
+.light .project .explore-link,
+.light .trace-button,
+.light .system-switch button[aria-pressed='true'],
+.light .system-node[aria-pressed='true'] .system-node-icon {
+  color: white;
+}
+.light .project .explore-link,
+.light .trace-button {
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--tone) 16%, transparent);
+}
+.light .system-node-icon,
+.light .system-switch {
+  box-shadow: 0 5px 16px #1b0b3110;
+  border-color: var(--edge);
+}
+.light .system-node.complete .system-node-icon {
+  color: var(--tone);
+  border-color: var(--tone);
+}
+.light .step-detail {
+  background: linear-gradient(105deg, white, #ffffff8c);
+  border: 1px solid var(--edge);
+  border-radius: 20px;
+  box-shadow: var(--elevation);
+}
+.light .step-technology {
+  color: var(--tone);
+}
+.light .step-detail .trace-button:hover,
+.light .project .explore-link:hover {
+  box-shadow: 0 9px 24px color-mix(in srgb, var(--tone) 28%, transparent);
+}
+.light .employer {
+  background: linear-gradient(145deg, #edefff, white);
+  color: var(--muted);
+  border-color: var(--edge);
+  box-shadow: var(--elevation);
+}
+.light .period {
+  color: var(--ink);
+  border-color: var(--edge);
+  background: #fffffff2;
+}
+.light .period span {
+  background: #078564;
+}
+.light .job-caption h3 {
+  color: var(--ink);
+}
+.light .job-caption p svg {
+  color: var(--day);
+}
+.light .clients .tags li {
+  background: #fffb;
+}
+.light .station {
+  background: white;
+  border-color: var(--edge);
+  box-shadow:
+    0 0 0 5px var(--bg),
+    0 5px 26px var(--cast);
+}
+.light .clients::after {
+  box-shadow: none;
+}
+
+/* The orbit and awards */
+.light .orb-core {
+  background: radial-gradient(at 33% 18%, white 18%, var(--soft) 76%, var(--edge));
+  border-color: var(--edge);
+  box-shadow:
+    inset 0 3px 5px white,
+    0 0 0 0.85cqw #ffffff85,
+    0 13px 48px var(--cast);
+}
+.light .orb-core svg {
+  filter: none;
+}
+.light .orbit button {
+  background: white;
+  box-shadow: 0 7px 17px -5px var(--cast);
+  border-color: var(--edge);
+}
+.light .orbit button:is(:hover, :focus-visible, [aria-pressed='true']) {
+  color: white;
+  background: var(--wash);
+  border-color: transparent;
+  box-shadow: 0 7px 24px var(--cast);
+}
+.light .skill-list .tags button {
+  background: white;
+}
+.light .skill-list .tags button:is([aria-pressed='true'], :hover) {
+  background: var(--day);
+  color: white;
+}
+.light .skill-list .tags span {
+  color: var(--dim);
+}
+.light .skill-list .orbit-links {
+  background: white;
+  box-shadow: var(--elevation);
+}
+.light .trophy svg {
+  color: #ae631a;
+}
+.light .trophy strong {
+  color: transparent;
+  background-image: linear-gradient(160deg, #b26623, #6f3406);
+}
+.light .credentials {
+  background: linear-gradient(114deg, white, #ffffffc9);
+  box-shadow: var(--elevation);
+  border-color: var(--edge);
+}
+
+/* The same traveler arrives at sunrise. */
+.light #contact {
+  --accent: var(--day);
+  --ink: #191831;
+  background: linear-gradient(var(--bg), #fff9f4);
+  color: var(--muted);
+}
+.light #contact .links a {
+  text-shadow: none;
+  color: var(--ink);
+}
+.light #contact .links a:hover {
+  color: var(--day);
+}
+.light .address button {
+  background: white;
+  color: var(--day);
+  border: 1px solid var(--edge);
+  box-shadow: var(--elevation);
+}
+.light .address button:hover {
+  border-color: var(--day);
+}
+.light .address [role='status'] {
+  color: var(--day);
+}
+.light .halo {
+  top: 62%;
+  width: 10%;
+  box-shadow: none;
+}
+.light .halo i {
+  box-shadow:
+    0 0 8px 2px #fff,
+    0 0 22px 5px var(--tint);
+}
+.light .beacon {
+  mask-image: linear-gradient(transparent 5%, black 39%, black 92%, transparent);
+}
+.light footer {
+  color: var(--muted);
+}
+@media (max-width: 760px) {
+  .light .observatory::after {
+    background: linear-gradient(90deg, var(--bg), transparent 41%);
+  }
+  .light .project {
+    background: white;
+  }
+  .light .project-art {
+    mask-image: none;
+  }
+  .light .beacon {
+    width: max(100%, 920px);
+  }
+  .light .trophy strong {
+    color: #88460c;
+  }
+}
+
+/* Retain space for the mobile controls on short displays. */
+@media (min-width: 921px) and (min-aspect-ratio: 182/100) {
+  .light .sky .horizon {
+    mask-image:
+      linear-gradient(90deg, transparent, black 8%, black 89%, transparent),
+      linear-gradient(transparent, black 10%, black 92%, transparent);
+    mask-composite: intersect;
+  }
+}
+@media (min-width: 721px) and (max-width: 1100px) and (min-height: 541px) {
+  .light .portfolio .sky::after {
+    background:
+      linear-gradient(0deg, var(--bg), transparent 17%),
+      linear-gradient(
+        90deg,
+        var(--sky-base) 7%,
+        color-mix(in srgb, var(--sky-base) 94%, transparent) 36%,
+        transparent 63%
+      );
+  }
+}
+@media (max-width: 720px) and (orientation: portrait), (max-width: 600px) {
+  .light .sky .horizon {
+    --scene-width: max(119cqw, min(86svh, 940px));
+  }
+  .light .portfolio .sky::after {
+    background: linear-gradient(
+      0deg,
+      var(--bg) 1%,
+      color-mix(in srgb, var(--bg) 94%, transparent) 5%,
+      transparent 13%
+    );
+  }
+}
+@media (max-width: 720px) and (orientation: portrait) and (max-height: 760px),
+  (max-width: 600px) and (max-height: 760px) {
+  .light .sky .horizon {
+    --scene-width: max(119cqw, 80svh);
+  }
+}
+@media (max-width: 600px) and (max-height: 650px) {
+  .light .sky .horizon {
+    --scene-width: max(119cqw, 410px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Capture the final palette without a second fade under the reveal. */
+  :root:active-view-transition * {
+    transition: none !important;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  ::view-transition-new(root) {
+    animation: daybreak 0.54s cubic-bezier(0.25, 0.71, 0.26, 1) both;
+  }
+  @keyframes daybreak {
+    from {
+      clip-path: circle(0 at var(--phase-x) var(--phase-y));
+    }
+    to {
+      clip-path: circle(145vmax at var(--phase-x) var(--phase-y));
+    }
+  }
+}
