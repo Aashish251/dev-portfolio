@@ -25,3 +25,7 @@ dist-ssr
 
 /output/playwright/
 /.playwright-cli/
+
+# Cloudflare Workers
+/.wrangler/
+.dev.vars*

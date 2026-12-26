@@ -6,6 +6,14 @@ A single-page React and Vite site. Use the arrows in the opening scene or swipe 
 
 Run `npm ci` and `npm run dev`. Use `npm run lint` for source checks, `npm run build` for a production build, and `npm run preview` to inspect the build. The deployable files are in `dist/` and assume the site is served from the domain root.
 
+## Deploy with Cloudflare Workers
+
+1. In [Workers & Pages](https://dash.cloudflare.com/?to=/:account/workers-and-pages), select **Create application** and connect GitHub. Grant access to `Aashish251/dev-portfolio` and select it.
+2. Set the Worker name to `dev-portfolio`, the production branch to `main` and the root to the repository root. Use `npm run build` for the build command and `npx wrangler deploy` for the deploy command. The site requires no application secrets.
+3. Select **Save and Deploy**. Open the assigned `workers.dev` URL and check the home page, theme switcher and résumé download. Future pushes to `main` trigger production deployments.
+
+To test the deployment configuration locally without publishing, run `npm run build` followed by `npx wrangler deploy --dry-run`. The Worker serves only the files in `dist/`, as configured in [wrangler.jsonc](wrangler.jsonc).
+
 ## Navigation and motion
 
 The project cards link to interactive request walkthroughs. In the About terminal, use `impact` to jump to the evidence behind three key results. Select a logo in the skills orbit to reveal related work. Internal links and desktop wheel scrolling use Lenis in `src/aurora/usePageMotion.js`. Touch and keyboard scrolling remain native. On phones, swipe the hero to switch landscapes and swipe the walkthrough details to step through a request. The mobile menu also links directly to Recognition. Low power mode uses native scrolling and limits continuous animation. Reduced motion also skips the section entrances.
